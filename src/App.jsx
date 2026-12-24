@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useContent } from './useContent.js'
 import { initMotion } from './motion.js'
+import NeuralBackground from './NeuralBackground.jsx'
 import { Button, Rich, TextLink, Label } from './ui.jsx'
 import Mosaic from './sections/Mosaic.jsx'
 import Projects from './sections/Projects.jsx'
@@ -240,6 +241,7 @@ export default function App() {
       <a className="skip" href="#research">
         Skip to content
       </a>
+      <NeuralBackground />
       <div className="grain" aria-hidden="true" />
       <Nav profile={profile} />
       <main>

@@ -148,6 +148,23 @@ em {
   top: 16px;
 }
 
+/* neural-network background (canvas, fixed behind everything) */
+.neural {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.4s linear;
+  /* fade toward the top and bottom edges so it never fights the nav */
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+
+main,
+.contact {
+  position: relative;
+  z-index: 1;
+}
+
 /* film grain over everything, very faint */
 .grain {
   position: fixed;
@@ -1423,9 +1440,7 @@ a.certs__row:hover {
   position: relative;
   padding: clamp(110px, 14vw, 200px) 0 36px;
   border-top: 1px solid var(--line);
-  background:
-    radial-gradient(60% 50% at 80% 0%, rgba(200, 169, 126, 0.06), transparent 70%),
-    var(--bg);
+  background: radial-gradient(60% 50% at 80% 0%, rgba(200, 169, 126, 0.06), transparent 70%);
 }
 
 .contact__title {
