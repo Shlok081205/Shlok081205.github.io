@@ -1,68 +1,59 @@
-import { Reveal } from '../Reveal.jsx'
+import { Label } from '../ui.jsx'
+
+function Entry({ when, title, org, children }) {
+  return (
+    <li className="entry">
+      <span className="entry__rule" data-line aria-hidden="true" />
+      <p className="entry__when" data-reveal>
+        {when}
+      </p>
+      <div className="entry__body" data-reveal>
+        <h3>
+          {title} <span className="entry__org">{org}</span>
+        </h3>
+        {children}
+      </div>
+    </li>
+  )
+}
 
 export default function Experience({ data }) {
   return (
-    <section className="section" id="experience">
+    <section className="section experience" id="experience">
       <div className="wrap">
-        <Reveal className="section__head">
-          <h2 className="section__label mono">Experience</h2>
-        </Reveal>
-        <ol className="timeline">
+        <div className="section__head">
+          <Label index="05">Experience</Label>
+          <h2 className="display" data-split>
+            Where I’ve <em>worked</em> and studied.
+          </h2>
+        </div>
+
+        <ol className="entries">
           {data.jobs.map((j) => (
-            <Reveal as="li" key={j.title + j.org} className="timeline__item">
-              <p className="mono dim timeline__when">{j.period}</p>
-              <div>
-                <h3>
-                  {j.title} <span className="accent">@ {j.org}</span>
-                </h3>
-                <p className="mono dim">{j.location}</p>
-                <ul className="timeline__points">
-                  {j.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+            <Entry key={j.title + j.org} when={j.period} title={j.title} org={`${j.org}, ${j.location}`}>
+              <ul className="entry__points">
+                {j.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </Entry>
           ))}
-        </ol>
-
-        <Reveal className="section__head section__head--sub">
-          <h2 className="section__label mono">Education</h2>
-        </Reveal>
-        <ol className="timeline">
           {data.education.map((e) => (
-            <Reveal as="li" key={e.title} className="timeline__item">
-              <p className="mono dim timeline__when">{e.period}</p>
-              <div>
-                <h3>
-                  {e.title} <span className="accent">· {e.org}</span>
-                </h3>
-                <ul className="tags tags--accent">
-                  {e.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
-                {e.detail && <p className="dim">{e.detail}</p>}
-              </div>
-            </Reveal>
+            <Entry key={e.title} when={e.period} title={e.title} org={e.org}>
+              <p className="entry__highlights">
+                {e.highlights.map((h) => (
+                  <span key={h}>{h}</span>
+                ))}
+              </p>
+              {e.detail && <p className="entry__detail">{e.detail}</p>}
+            </Entry>
+          ))}
+          {data.achievements?.map((a) => (
+            <Entry key={a.title} when="Achievement" title={a.title} org="">
+              <p className="entry__detail">{a.detail}</p>
+            </Entry>
           ))}
         </ol>
-
-        {data.achievements?.length > 0 && (
-          <>
-            <Reveal className="section__head section__head--sub">
-              <h2 className="section__label mono">Achievements</h2>
-            </Reveal>
-            <ul className="achievements">
-              {data.achievements.map((a) => (
-                <Reveal as="li" key={a.title}>
-                  <h3>{a.title}</h3>
-                  <p className="dim">{a.detail}</p>
-                </Reveal>
-              ))}
-            </ul>
-          </>
-        )}
       </div>
     </section>
   )

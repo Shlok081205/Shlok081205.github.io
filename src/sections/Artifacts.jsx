@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Reveal } from '../Reveal.jsx'
+import { Label } from '../ui.jsx'
 
 function formatCount(n) {
   if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}K`
   return String(n)
 }
 
-// Tries the public Hugging Face API for live numbers; keeps the JSON values if it fails.
+// Live numbers from the public Hugging Face API; keeps the saved values if it fails.
 function useHfStats(id, fallback) {
   const [stats, setStats] = useState(fallback)
   useEffect(() => {
@@ -24,57 +24,61 @@ function useHfStats(id, fallback) {
   return stats
 }
 
+function Card({ item, kind, stats }) {
+  return (
+    <a className={`artifact ${kind === 'model' ? 'artifact--model' : ''}`} href={item.url} target="_blank" rel="noreferrer" data-reveal>
+      <span className="artifact__top">
+        <span>{item.platform}</span>
+        <span>{kind}</span>
+      </span>
+      <span className="artifact__title">{item.title}</span>
+      <span className="artifact__summary">{item.summary}</span>
+      <span className="artifact__facts">
+        {item.facts.map((f) => (
+          <span key={f}>{f}</span>
+        ))}
+      </span>
+      {stats && (
+        <span className="artifact__stats">
+          <span>
+            <strong>{stats.downloads}</strong> downloads
+          </span>
+          <span>
+            <strong>{stats.likes}</strong> likes
+          </span>
+        </span>
+      )}
+      <span className="artifact__cta" aria-hidden="true">
+        Open ↗
+      </span>
+    </a>
+  )
+}
+
 function ModelCard({ m }) {
   const stats = useHfStats(m.hfId, { downloads: m.downloads, likes: m.likes })
-  return (
-    <Reveal as="a" className="artifact artifact--model" href={m.url} target="_blank" rel="noreferrer">
-      <p className="mono artifact__platform">{m.platform} · model</p>
-      <h3 className="artifact__title mono">{m.title}</h3>
-      <p>{m.summary}</p>
-      <ul className="artifact__facts mono">
-        {m.facts.map((f) => (
-          <li key={f}>{f}</li>
-        ))}
-      </ul>
-      <p className="artifact__stats mono">
-        <span>↓ {stats.downloads} downloads</span>
-        <span>♥ {stats.likes}</span>
-      </p>
-    </Reveal>
-  )
+  return <Card item={m} kind="model" stats={stats} />
 }
 
 export default function Artifacts({ data }) {
   return (
-    <section className="section" id="models">
+    <section className="section artifacts" id="models">
       <div className="wrap">
-        <Reveal className="section__head">
-          <h2 className="section__label mono">Published models & datasets</h2>
-          <p className="lead">Things anyone can download and use today.</p>
-        </Reveal>
-        <div className="artifacts">
+        <div className="section__head">
+          <Label index="03">Published</Label>
+          <h2 className="display" data-split>
+            Open models <em>&amp;</em> datasets.
+          </h2>
+          <p className="section__lead" data-reveal>
+            Things anyone can download and use today.
+          </p>
+        </div>
+        <div className="artifacts__grid">
           {data.models.map((m) => (
             <ModelCard key={m.title} m={m} />
           ))}
-          {data.datasets.map((d, i) => (
-            <Reveal
-              as="a"
-              key={d.title}
-              className="artifact"
-              href={d.url}
-              target="_blank"
-              rel="noreferrer"
-              delay={(i + 1) * 70}
-            >
-              <p className="mono artifact__platform">{d.platform} · dataset</p>
-              <h3 className="artifact__title">{d.title}</h3>
-              <p>{d.summary}</p>
-              <ul className="artifact__facts mono">
-                {d.facts.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-            </Reveal>
+          {data.datasets.map((d) => (
+            <Card key={d.title} item={d} kind="dataset" />
           ))}
         </div>
       </div>

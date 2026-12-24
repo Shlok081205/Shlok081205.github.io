@@ -44,7 +44,7 @@ collections:
           - { label: Name, name: name, widget: string }
           - { label: Role, name: role, widget: string }
           - { label: Location, name: location, widget: string }
-          - { label: Headline, name: headline, widget: string }
+          - { label: Headline, name: headline, widget: string, hint: "Wrap a word in *asterisks* to show it in gold italics." }
           - { label: Intro, name: intro, widget: text }
           - { label: Status line, name: status, widget: string }
           - { label: Email, name: email, widget: string }

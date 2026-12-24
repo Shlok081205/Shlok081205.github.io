@@ -1,40 +1,50 @@
-import { Reveal } from '../Reveal.jsx'
+import { Label, Button } from '../ui.jsx'
 
 export default function Credentials({ data, cv }) {
   return (
-    <section className="section" id="credentials">
+    <section className="section credentials" id="credentials">
       <div className="wrap">
-        <Reveal className="section__head credentials__head">
-          <h2 className="section__label mono">Certifications</h2>
+        <div className="section__head section__head--row">
+          <div>
+            <Label index="06">Credentials</Label>
+            <h2 className="display" data-split>
+              Certifications.
+            </h2>
+          </div>
           {cv && (
-            <a className="btn btn--ghost" href={cv} download>
-              Download full CV (PDF)
-            </a>
+            <div data-reveal>
+              <Button href={cv} download variant="btn--quiet">
+                Full résumé (PDF)
+              </Button>
+            </div>
           )}
-        </Reveal>
+        </div>
         <ul className="certs">
-          {data.items.map((c, i) => {
+          {data.items.map((c) => {
             const href = c.file || c.url
-            const body = (
+            const inner = (
               <>
-                <p className="mono cert__issuer">
-                  {c.issuer}
-                  {c.year && <span className="dim"> · {c.year}</span>}
-                </p>
-                <h3>{c.title}</h3>
-                {href && <p className="mono cert__link">{c.file ? 'View certificate (PDF)' : 'Verify'} ↗</p>}
+                <span className="certs__issuer">{c.issuer}</span>
+                <span className="certs__title">{c.title}</span>
+                <span className="certs__meta">
+                  {c.year}
+                  {href && <span className="certs__view">{c.file ? 'View PDF' : 'Verify'} ↗</span>}
+                </span>
               </>
             )
             return (
-              <Reveal as="li" key={c.title} delay={i * 50}>
+              <li key={c.title} className="certs__item">
+                <span className="certs__rule" data-line aria-hidden="true" />
                 {href ? (
-                  <a className="cert" href={href} target="_blank" rel="noreferrer">
-                    {body}
+                  <a className="certs__row" href={href} target="_blank" rel="noreferrer" data-reveal>
+                    {inner}
                   </a>
                 ) : (
-                  <div className="cert">{body}</div>
+                  <div className="certs__row" data-reveal>
+                    {inner}
+                  </div>
                 )}
-              </Reveal>
+              </li>
             )
           })}
         </ul>

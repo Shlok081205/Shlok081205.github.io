@@ -1,102 +1,114 @@
-import { Reveal, useInView } from '../Reveal.jsx'
+import { Label } from '../ui.jsx'
 
-function Bar({ value, max, variant, label, unit, visible }) {
-  const pct = Math.min(100, (value / max) * 100)
-  return (
-    <div className={`bar bar--${variant}`}>
-      <span className="sr-only">{label}: </span>
-      <span className="bar__track" aria-hidden="true">
-        <span className="bar__fill" style={{ width: visible ? `${pct}%` : '0%' }} />
-      </span>
-      <span className="bar__value mono">
-        {value.toFixed(1)}
-        {unit}
-      </span>
-    </div>
-  )
-}
-
-function Chart({ data }) {
-  const [ref, visible] = useInView({ threshold: 0.3 })
-  return (
-    <div className="chart" ref={ref}>
-      <div className="chart__legend mono" aria-hidden="true">
-        <span className="legend legend--ours">{data.ours}</span>
-        <span className="legend legend--base">{data.baseline}</span>
-      </div>
-      {data.benchmarks.map((b) => (
-        <div className="chart__row" key={b.name}>
-          <div className="chart__label">
-            <span>{b.name}</span>
-            <span className="mono dim">{b.detail}</span>
-          </div>
-          <div className="chart__bars">
-            <Bar value={b.ours} max={b.max} unit={b.unit} variant="ours" label={data.ours} visible={visible} />
-            <Bar value={b.baseline} max={b.max} unit={b.unit} variant="base" label={data.baseline} visible={visible} />
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function SizeCompare({ data }) {
-  const [ref, visible] = useInView({ threshold: 0.3 })
-  const max = Math.max(...data.rows.map((r) => r.size))
-  return (
-    <div className="size" ref={ref}>
-      <h3 className="size__title">{data.title}</h3>
-      {data.rows.map((r) => (
-        <div className={`size__row ${r.ours ? 'is-ours' : ''}`} key={r.label}>
-          <span className="size__label mono">{r.label}</span>
-          <span className="size__track" aria-hidden="true">
-            <span className="size__fill" style={{ width: visible ? `${(r.size / max) * 100}%` : '0%' }} />
-          </span>
-          <span className="size__score mono">
-            {data.metric} {r.score.toFixed(1)}%
-          </span>
-        </div>
-      ))}
-    </div>
-  )
+function fmt(v) {
+  return Number(v).toFixed(1)
 }
 
 export default function Mosaic({ data }) {
+  const { sizeComparison: size } = data
+  const maxSize = Math.max(...size.rows.map((r) => r.size))
   return (
-    <section className="section section--research" id="research">
-      <div className="wrap">
-        <Reveal className="section__head">
-          <h2 className="section__label mono">Research · in progress</h2>
-          <div className="research__title">
-            <h3 className="h2">{data.title}</h3>
-            <span className="pill mono">
-              <span className="status__dot" aria-hidden="true" />
-              {data.status}
-            </span>
+    <section className="section research" id="research">
+      <div className="wrap research__grid">
+        <div className="research__intro">
+          <div className="research__sticky">
+            <Label index="01">Research — in progress</Label>
+            <h2 className="display" data-split>
+              {data.title}
+            </h2>
+            <p className="research__meta" data-reveal>
+              <span className="dot dot--live" aria-hidden="true" />
+              {data.status} · {data.org} · {data.period}
+            </p>
+            <p className="research__summary" data-reveal>
+              {data.summary}
+            </p>
+            <ul className="research__notes" data-reveal>
+              {data.notes.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+            <p className="research__disclaimer" data-reveal>
+              {data.disclaimer}
+            </p>
           </div>
-          <p className="mono dim">
-            {data.org} · {data.period}
-          </p>
-          <p className="lead">{data.summary}</p>
-        </Reveal>
+        </div>
 
-        <div className="research__grid">
-          <Reveal className="card card--chart">
-            <Chart data={data} />
-          </Reveal>
-          <div className="research__side">
-            <Reveal className="card" delay={80}>
-              <SizeCompare data={data.sizeComparison} />
-            </Reveal>
-            <Reveal className="card" delay={160}>
-              <ul className="notes">
-                {data.notes.map((n) => (
-                  <li key={n}>{n}</li>
-                ))}
-              </ul>
-              <p className="disclaimer">{data.disclaimer}</p>
-            </Reveal>
+        <div className="research__data">
+          <div className="legend" data-reveal>
+            <span className="legend__item legend__item--ours">{data.ours}</span>
+            <span className="legend__item">{data.baseline}</span>
           </div>
+          {data.benchmarks.map((b, i) => {
+            const delta = b.ours - b.baseline
+            return (
+              <article className="bench" key={b.name}>
+                <span className="bench__rule" data-line aria-hidden="true" />
+                <header className="bench__head" data-reveal>
+                  <h3>{b.name}</h3>
+                  <p>{b.detail}</p>
+                </header>
+                <div className="bench__figures" data-reveal>
+                  <p className="bench__ours">
+                    <span data-count>{fmt(b.ours)}</span>
+                    <small>{b.unit.trim()}</small>
+                  </p>
+                  <p className="bench__base">
+                    vs <span>{fmt(b.baseline)}</span>
+                    {b.unit.trim()}
+                  </p>
+                  <p className="bench__delta">
+                    +{fmt(delta)}
+                    {b.unit.trim() === '%' ? ' pts' : b.unit}
+                  </p>
+                </div>
+                <div className="bench__bars" aria-hidden="true">
+                  <span className="bench__track">
+                    <span
+                      className="bench__fill bench__fill--ours"
+                      data-bar
+                      data-delay={0.1 + i * 0.05}
+                      style={{ width: `${(b.ours / b.max) * 100}%` }}
+                    />
+                  </span>
+                  <span className="bench__track">
+                    <span
+                      className="bench__fill"
+                      data-bar
+                      data-delay={0.25 + i * 0.05}
+                      style={{ width: `${(b.baseline / b.max) * 100}%` }}
+                    />
+                  </span>
+                </div>
+              </article>
+            )
+          })}
+
+          <article className="bench bench--size">
+            <span className="bench__rule" data-line aria-hidden="true" />
+            <header className="bench__head" data-reveal>
+              <h3>{size.title}</h3>
+              <p>{size.metric}, by file size</p>
+            </header>
+            <div className="sizes">
+              {size.rows.map((r, i) => (
+                <div className={`sizes__row ${r.ours ? 'is-ours' : ''}`} key={r.label} data-reveal>
+                  <span className="sizes__label">{r.label}</span>
+                  <span className="sizes__track" aria-hidden="true">
+                    <span
+                      className="sizes__fill"
+                      data-bar
+                      data-delay={0.1 + i * 0.15}
+                      style={{ width: `${(r.size / maxSize) * 100}%` }}
+                    />
+                  </span>
+                  <span className="sizes__score">
+                    {size.metric} {fmt(r.score)}%
+                  </span>
+                </div>
+              ))}
+            </div>
+          </article>
         </div>
       </div>
     </section>

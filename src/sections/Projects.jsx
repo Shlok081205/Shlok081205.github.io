@@ -1,88 +1,95 @@
-import { Reveal } from '../Reveal.jsx'
+import { useState } from 'react'
+import { Label, TextLink } from '../ui.jsx'
 
-function Featured({ p, index }) {
+function Row({ p, index, open, onToggle }) {
+  const id = `project-${index}`
   return (
-    <Reveal as="article" className="project" delay={(index % 2) * 80}>
-      <header className="project__head">
-        <p className="mono project__kind">
-          <span className="project__num">{String(index + 1).padStart(2, '0')}</span> {p.kind}
-        </p>
-        <h3 className="project__title">{p.title}</h3>
-        <p className="project__context mono dim">{p.context}</p>
-      </header>
-      <p className="project__summary">{p.summary}</p>
-      {p.metrics?.length > 0 && (
-        <dl className="metrics">
-          {p.metrics.map((m) => (
-            <div key={m.label} className="metric">
-              <dt className="mono">{m.value}</dt>
-              <dd>{m.label}</dd>
+    <li className={`work__item ${open ? 'is-open' : ''}`}>
+      <span className="work__rule" data-line aria-hidden="true" />
+      <button className="work__row" aria-expanded={open} aria-controls={id} onClick={onToggle} data-reveal>
+        <span className="work__num">{String(index + 1).padStart(2, '0')}</span>
+        <span className="work__title">{p.title}</span>
+        <span className="work__kind">{p.kind}</span>
+        <span className="work__toggle" aria-hidden="true" />
+      </button>
+      <div className="work__panel" id={id} role="region" aria-label={p.title}>
+        <div className="work__panel-inner">
+          <div className="work__body">
+            <p className="work__context">{p.context}</p>
+            <p className="work__summary">{p.summary}</p>
+            {p.metrics?.length > 0 && (
+              <dl className="work__metrics">
+                {p.metrics.map((m) => (
+                  <div key={m.label}>
+                    <dt>{m.value}</dt>
+                    <dd>{m.label}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+          <div className="work__side">
+            <h4>My contribution</h4>
+            <ol className="work__role">
+              {p.role.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ol>
+            <p className="work__stack">{p.stack.join('  /  ')}</p>
+            <div className="work__links">
+              {p.links.map((l) => (
+                <TextLink key={l.url} href={l.url}>
+                  {l.label}
+                </TextLink>
+              ))}
             </div>
-          ))}
-        </dl>
-      )}
-      <h4 className="project__sub mono">What I did</h4>
-      <ul className="project__role">
-        {p.role.map((r) => (
-          <li key={r}>{r}</li>
-        ))}
-      </ul>
-      <footer className="project__foot">
-        <ul className="tags">
-          {p.stack.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
-        <div className="project__links mono">
-          {p.links.map((l) => (
-            <a key={l.url} href={l.url} target="_blank" rel="noreferrer">
-              {l.label} ↗
-            </a>
-          ))}
+          </div>
         </div>
-      </footer>
-    </Reveal>
+      </div>
+    </li>
   )
 }
 
 export default function Projects({ data }) {
+  const [open, setOpen] = useState(0)
+  const toggle = (i) => {
+    setOpen((cur) => (cur === i ? -1 : i))
+    // Lenis needs to know the page height changed after the panel animates.
+    setTimeout(() => window.__lenis?.resize(), 750)
+  }
   return (
-    <section className="section" id="projects">
+    <section className="section work" id="work">
       <div className="wrap">
-        <Reveal className="section__head">
-          <h2 className="section__label mono">Selected ML work</h2>
-          <p className="lead">
-            Projects where I trained, evaluated or shipped the model myself. For team projects I list
-            only my own part.
+        <div className="section__head">
+          <Label index="02">Selected work</Label>
+          <h2 className="display" data-split>
+            Models I trained, evaluated <em>and shipped</em>.
+          </h2>
+          <p className="section__lead" data-reveal>
+            For team projects I describe only my own part.
           </p>
-        </Reveal>
-        <div className="projects">
-          {data.featured.map((p, i) => (
-            <Featured key={p.title} p={p} index={i} />
-          ))}
         </div>
-
-        <Reveal className="section__head section__head--sub">
-          <h2 className="section__label mono">Also built</h2>
-        </Reveal>
-        <div className="more">
-          {data.more.map((p, i) => (
-            <Reveal
-              as="a"
-              key={p.title}
-              href={p.url}
-              target="_blank"
-              rel="noreferrer"
-              className="more__item"
-              delay={i * 60}
-            >
-              <h3>
-                {p.title} <span aria-hidden="true">↗</span>
-              </h3>
-              <p>{p.summary}</p>
-              <p className="mono dim more__stack">{p.stack.join(' · ')}</p>
-            </Reveal>
+        <ul className="work__list">
+          {data.featured.map((p, i) => (
+            <Row key={p.title} p={p} index={i} open={open === i} onToggle={() => toggle(i)} />
           ))}
+        </ul>
+
+        <div className="also">
+          <Label>Also built</Label>
+          <ul className="also__grid">
+            {data.more.map((p) => (
+              <li key={p.title} data-reveal>
+                <a className="also__item" href={p.url} target="_blank" rel="noreferrer">
+                  <span className="also__title">
+                    {p.title} <span aria-hidden="true">↗</span>
+                  </span>
+                  <span className="also__summary">{p.summary}</span>
+                  <span className="also__stack">{p.stack.join(' / ')}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
