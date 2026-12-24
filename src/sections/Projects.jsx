@@ -4,7 +4,7 @@ import { Label, TextLink } from '../ui.jsx'
 function Row({ p, index, open, onToggle }) {
   const id = `project-${index}`
   return (
-    <li className={`work__item ${open ? 'is-open' : ''}`}>
+    <li className={`work__item ${open ? 'is-open' : ''}`} data-node="detail">
       <span className="work__rule" data-line aria-hidden="true" />
       <button className="work__row" aria-expanded={open} aria-controls={id} onClick={onToggle} data-reveal>
         <span className="work__num">{String(index + 1).padStart(2, '0')}</span>
@@ -79,7 +79,7 @@ export default function Projects({ data }) {
           <Label>Also built</Label>
           <ul className="also__grid">
             {data.more.map((p) => (
-              <li key={p.title} data-reveal>
+              <li key={p.title} data-reveal data-node="detail">
                 <a className="also__item" href={p.url} target="_blank" rel="noreferrer">
                   <span className="also__title">
                     {p.title} <span aria-hidden="true">↗</span>

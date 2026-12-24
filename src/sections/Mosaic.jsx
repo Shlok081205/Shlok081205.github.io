@@ -42,7 +42,7 @@ export default function Mosaic({ data }) {
           {data.benchmarks.map((b, i) => {
             const delta = b.ours - b.baseline
             return (
-              <article className="bench" key={b.name}>
+              <article className="bench" key={b.name} data-node="detail">
                 <span className="bench__rule" data-line aria-hidden="true" />
                 <header className="bench__head" data-reveal>
                   <h3>{b.name}</h3>
@@ -84,7 +84,7 @@ export default function Mosaic({ data }) {
             )
           })}
 
-          <article className="bench bench--size">
+          <article className="bench bench--size" data-node="detail">
             <span className="bench__rule" data-line aria-hidden="true" />
             <header className="bench__head" data-reveal>
               <h3>{size.title}</h3>

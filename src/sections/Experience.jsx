@@ -2,7 +2,7 @@ import { Label } from '../ui.jsx'
 
 function Entry({ when, title, org, children }) {
   return (
-    <li className="entry">
+    <li className="entry" data-node="detail">
       <span className="entry__rule" data-line aria-hidden="true" />
       <p className="entry__when" data-reveal>
         {when}

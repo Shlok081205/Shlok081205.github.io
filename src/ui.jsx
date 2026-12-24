@@ -56,7 +56,7 @@ export function TextLink({ href, children, external = true, className = '' }) {
 
 export function Label({ index, children }) {
   return (
-    <p className="label" data-reveal>
+    <p className="label" data-reveal data-node={index ? 'section' : undefined}>
       {index && <span className="label__index">{index}</span>}
       {children}
     </p>

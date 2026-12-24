@@ -26,7 +26,7 @@ function useHfStats(id, fallback) {
 
 function Card({ item, kind, stats }) {
   return (
-    <a className={`artifact ${kind === 'model' ? 'artifact--model' : ''}`} href={item.url} target="_blank" rel="noreferrer" data-reveal>
+    <a className={`artifact ${kind === 'model' ? 'artifact--model' : ''}`} href={item.url} target="_blank" rel="noreferrer" data-reveal data-node="detail">
       <span className="artifact__top">
         <span>{item.platform}</span>
         <span>{kind}</span>

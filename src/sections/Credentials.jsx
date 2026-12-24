@@ -33,7 +33,7 @@ export default function Credentials({ data, cv }) {
               </>
             )
             return (
-              <li key={c.title} className="certs__item">
+              <li key={c.title} className="certs__item" data-node="detail">
                 <span className="certs__rule" data-line aria-hidden="true" />
                 {href ? (
                   <a className="certs__row" href={href} target="_blank" rel="noreferrer" data-reveal>

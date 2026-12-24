@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useContent } from './useContent.js'
 import { initMotion } from './motion.js'
-import NeuralBackground from './NeuralBackground.jsx'
+import NeuralPath from './NeuralPath.jsx'
 import { Button, Rich, TextLink, Label } from './ui.jsx'
 import Mosaic from './sections/Mosaic.jsx'
 import Projects from './sections/Projects.jsx'
@@ -56,14 +56,14 @@ function Hero({ profile }) {
     <section className="hero" id="top">
       <div className="hero__glow" aria-hidden="true" />
       <div className="wrap hero__inner">
-        <p className="eyebrow" data-intro>
+        <p className="eyebrow" data-intro data-node="section">
           <span className="dot" aria-hidden="true" />
           {profile.role} — {profile.location}
         </p>
         <h1 className="hero__title" data-split>
           <Rich text={profile.headline} />
         </h1>
-        <div className="hero__row">
+        <div className="hero__row" data-node="detail">
           <p className="hero__intro" data-intro>
             {profile.intro}
           </p>
@@ -76,7 +76,7 @@ function Hero({ profile }) {
             )}
           </div>
         </div>
-        <dl className="hero__stats">
+        <dl className="hero__stats" data-node="detail">
           {profile.stats.map((s) => (
             <div key={s.label} className="hero__stat" data-intro>
               <dt data-count>{s.value}</dt>
@@ -123,7 +123,7 @@ function About({ profile }) {
     <section className="section about" id="about">
       <div className="wrap">
         <Label index="04">About</Label>
-        <p className="about__statement" data-scrub-words>
+        <p className="about__statement" data-scrub-words data-node="detail">
           {statement}
         </p>
         <div className="about__grid">
@@ -132,7 +132,7 @@ function About({ profile }) {
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
           </div>
-          <div className="skills">
+          <div className="skills" data-node="detail">
             {profile.skills.map((g) => (
               <div key={g.group} className="skills__col" data-reveal>
                 <h3>{g.group}</h3>
@@ -173,7 +173,7 @@ function Contact({ profile }) {
         <h2 className="contact__title" data-split>
           Let’s build something <em>measurable</em>.
         </h2>
-        <div className="contact__row">
+        <div className="contact__row" data-node="detail">
           <a className="contact__email" href={`mailto:${profile.email}`} data-reveal>
             {profile.email}
           </a>
@@ -209,6 +209,7 @@ function Contact({ profile }) {
 
 export default function App() {
   const { data, error } = useContent()
+  const pageRef = useRef(null)
 
   useEffect(() => {
     if (!data) return
@@ -241,9 +242,10 @@ export default function App() {
       <a className="skip" href="#research">
         Skip to content
       </a>
-      <NeuralBackground />
       <div className="grain" aria-hidden="true" />
       <Nav profile={profile} />
+      <div className="page" ref={pageRef}>
+      <NeuralPath rootRef={pageRef} />
       <main>
         <Hero profile={profile} />
         <Marquee items={focus} />
@@ -255,6 +257,7 @@ export default function App() {
         <Credentials data={certifications} cv={profile.cv} />
       </main>
       <Contact profile={profile} />
+      </div>
     </>
   )
 }
