@@ -1,0 +1,35 @@
+{
+  "jobs": [
+    {
+      "title": "Python Developer Intern",
+      "org": "TatvaSoft",
+      "period": "Sep 2026 to present",
+      "location": "Ahmedabad",
+      "points": [
+        "Contribute to Mosaic, an LLM compression and inference-optimization research project on low-bit quantization and quality trade-offs",
+        "Run comparative model testing, including quality retention and prompt-processing performance",
+        "Build Python workflows for dataset preparation, model testing and evaluation",
+        "Prepare technical documentation and demos on transformers, fine-tuning and quantization"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "B.E. Computer Science and Technology",
+      "org": "LJ University",
+      "period": "2024 to 2028 (expected)",
+      "highlights": ["CGPA 9.28 / 10", "Sem IV SPI 9.52 / 10"],
+      "detail": "Coursework: Machine Learning, Probability & Statistics, DSA, DBMS, OOP, Full-Stack Development."
+    },
+    {
+      "title": "CBSE, Classes X and XII",
+      "org": "Nirma Vidyavihar",
+      "period": "2022 / 2024",
+      "highlights": ["Class XII 91%", "Artificial Intelligence 100 / 100", "Class X 92.2%"],
+      "detail": ""
+    }
+  ],
+  "achievements": [
+    { "title": "Smart India Hackathon 2026", "detail": "College-level round with AgriSmart AI (problem SIH26227). Built the CV model and multilingual layer, and wrote the pitch deck content." }
+  ]
+}

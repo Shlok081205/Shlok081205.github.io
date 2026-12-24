@@ -1,0 +1,30 @@
+{
+  "models": [
+    {
+      "title": "CulinaAI-Qwen2.5-7B-GGUF",
+      "platform": "Hugging Face",
+      "hfId": "Shlok0011/CulinaAI-Qwen2.5-7B-GGUF",
+      "summary": "Qwen2.5-7B-Instruct fine-tuned on 22,000 recipes with QLoRA. Runs locally in LM Studio, Ollama and llama.cpp.",
+      "facts": ["Apache-2.0", "Q4_K_M · 4.68 GB", "Eval loss 0.719"],
+      "downloads": "2.2K",
+      "likes": 4,
+      "url": "https://huggingface.co/Shlok0011/CulinaAI-Qwen2.5-7B-GGUF"
+    }
+  ],
+  "datasets": [
+    {
+      "title": "EnhancedRecipe Dataset",
+      "platform": "Kaggle",
+      "summary": "1,023,489 Recipe1M+ recipes enriched with per-serving nutrition, meal type and ingredient NER, plus 7,459 Indian grocery products for recipe-to-basket matching.",
+      "facts": ["1.45 GB", "Usability 10/10", "113 downloads"],
+      "url": "https://www.kaggle.com/datasets/shlokpatel0812/culinaai-datasets"
+    },
+    {
+      "title": "BSE Company List",
+      "platform": "Kaggle",
+      "summary": "A scraped, cleaned listing of companies on the Bombay Stock Exchange.",
+      "facts": ["CC BY-NC-SA 4.0", "1.4 MB"],
+      "url": "https://www.kaggle.com/datasets/shlokpatel0812/bombay-stock-exchange-bse-company-list"
+    }
+  ]
+}

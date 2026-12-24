@@ -1,0 +1,98 @@
+{
+  "name": "Shlok Patel",
+  "role": "AI/ML & GenAI Engineer",
+  "location": "Ahmedabad, India",
+  "headline": "I compress, fine‑tune and evaluate LLMs.",
+  "intro": "Python Developer Intern at TatvaSoft and Computer Science undergraduate at LJ University. I work on making language models smaller, faster and measurably better, and on shipping them inside real products.",
+  "status": "Currently: Mosaic R6 LLM compression research at TatvaSoft",
+  "email": "patelshlok0158@gmail.com",
+  "cv": "/uploads/CV_Shlok_Patel.pdf",
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Shlok081205"
+    },
+    {
+      "label": "Hugging Face",
+      "url": "https://huggingface.co/Shlok0011"
+    },
+    {
+      "label": "Kaggle",
+      "url": "https://www.kaggle.com/shlokpatel0812"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/shlok-patel-71b55a343/"
+    }
+  ],
+  "stats": [
+    {
+      "value": "96.0%",
+      "label": "GSM8K at 2.59 GB (Mosaic R6)"
+    },
+    {
+      "value": "2.2K+",
+      "label": "downloads of my fine-tuned LLM"
+    },
+    {
+      "value": "1M+",
+      "label": "recipes in my published dataset"
+    },
+    {
+      "value": "9.28",
+      "label": "CGPA at LJ University"
+    }
+  ],
+  "about": [
+    "Most of my work sits where models meet constraints: a fixed memory budget, a consumer GPU, a real application that has to respond. I care about whether a change actually helps, so I lean on held-out benchmarks, significance tests and honest limitations rather than single headline numbers.",
+    "I also like knowing what happens under the library. I have implemented gradient descent with L2 regularization in plain Java, and I build the backend, auth and deployment around the models I train."
+  ],
+  "skills": [
+    {
+      "group": "LLMs",
+      "items": [
+        "Quantization (GGUF)",
+        "QLoRA / Unsloth",
+        "Model evaluation",
+        "RAG (ChromaDB)",
+        "llama.cpp",
+        "LM Studio",
+        "Gemini API"
+      ]
+    },
+    {
+      "group": "Machine learning",
+      "items": [
+        "PyTorch",
+        "TensorFlow / Keras",
+        "scikit-learn",
+        "LSTM",
+        "Computer vision",
+        "Feature engineering"
+      ]
+    },
+    {
+      "group": "Backend",
+      "items": [
+        "Python",
+        "Django / DRF",
+        "Flask",
+        "REST APIs",
+        "Java (JDBC)",
+        "SQL"
+      ]
+    },
+    {
+      "group": "Data & tools",
+      "items": [
+        "PostgreSQL",
+        "SQLite",
+        "MongoDB",
+        "Git",
+        "Linux",
+        "Jupyter",
+        "Tailscale"
+      ]
+    }
+  ]
+}

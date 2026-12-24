@@ -1,0 +1,210 @@
+# Decap CMS: the admin panel at /admin
+# Every save commits to GitHub, and the deploy workflow republishes the site.
+backend:
+  name: github
+  repo: Shlok081205/Shlok081205.github.io
+  branch: main
+  # OAuth helper that lets you log in with GitHub (see ADMIN_SETUP.md).
+  base_url: https://REPLACE-WITH-YOUR-OAUTH-WORKER.workers.dev
+  commit_messages:
+    update: "content: update {{slug}}"
+    uploadMedia: "content: upload {{path}}"
+    deleteMedia: "content: delete {{path}}"
+
+# Lets you try the admin on your own computer with `npx decap-server`.
+local_backend: true
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: content
+    label: Site content
+    editor: { preview: false }
+    files:
+      - name: certifications
+        label: Certifications
+        file: public/content/certifications.json
+        fields:
+          - label: Certificates
+            name: items
+            widget: list
+            summary: "{{fields.issuer}} · {{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Issuer, name: issuer, widget: string }
+              - { label: Year, name: year, widget: string, required: false }
+              - { label: Certificate PDF or image, name: file, widget: file, required: false, choose_url: false }
+              - { label: Verification link, name: url, widget: string, required: false }
+
+      - name: profile
+        label: Profile, CV & links
+        file: public/content/profile.json
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Role, name: role, widget: string }
+          - { label: Location, name: location, widget: string }
+          - { label: Headline, name: headline, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - { label: Status line, name: status, widget: string }
+          - { label: Email, name: email, widget: string }
+          - { label: CV (PDF), name: cv, widget: file, choose_url: false }
+          - label: Links
+            name: links
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: URL, name: url, widget: string }
+          - label: Hero stats
+            name: stats
+            widget: list
+            summary: "{{fields.value}} {{fields.label}}"
+            fields:
+              - { label: Value, name: value, widget: string }
+              - { label: Label, name: label, widget: string }
+          - { label: About paragraphs, name: about, widget: list, field: { label: Paragraph, name: text, widget: text } }
+          - label: Skills
+            name: skills
+            widget: list
+            summary: "{{fields.group}}"
+            fields:
+              - { label: Group, name: group, widget: string }
+              - { label: Items, name: items, widget: list, field: { label: Skill, name: skill, widget: string } }
+
+      - name: mosaic
+        label: Mosaic research
+        file: public/content/mosaic.json
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Organisation, name: org, widget: string }
+          - { label: Status, name: status, widget: string }
+          - { label: Period, name: period, widget: string }
+          - { label: Summary, name: summary, widget: text }
+          - { label: Our model label, name: ours, widget: string }
+          - { label: Baseline label, name: baseline, widget: string }
+          - label: Benchmarks
+            name: benchmarks
+            widget: list
+            summary: "{{fields.name}}: {{fields.ours}} vs {{fields.baseline}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Detail, name: detail, widget: string, required: false }
+              - { label: Our score, name: ours, widget: number, value_type: float }
+              - { label: Baseline score, name: baseline, widget: number, value_type: float }
+              - { label: Unit, name: unit, widget: string, required: false }
+              - { label: Bar maximum, name: max, widget: number, value_type: float }
+          - label: Size comparison
+            name: sizeComparison
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Metric, name: metric, widget: string }
+              - label: Rows
+                name: rows
+                widget: list
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: Size (GB), name: size, widget: number, value_type: float }
+                  - { label: Score, name: score, widget: number, value_type: float }
+                  - { label: Is ours, name: ours, widget: boolean, required: false }
+          - { label: Notes, name: notes, widget: list, field: { label: Note, name: note, widget: string } }
+          - { label: Disclaimer, name: disclaimer, widget: text }
+
+      - name: projects
+        label: Projects
+        file: public/content/projects.json
+        fields:
+          - label: Featured projects
+            name: featured
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Kind, name: kind, widget: string }
+              - { label: Context, name: context, widget: string }
+              - { label: Summary, name: summary, widget: text }
+              - { label: What I did, name: role, widget: list, field: { label: Point, name: point, widget: string } }
+              - label: Metrics
+                name: metrics
+                widget: list
+                required: false
+                fields:
+                  - { label: Value, name: value, widget: string }
+                  - { label: Label, name: label, widget: string }
+              - { label: Stack, name: stack, widget: list, field: { label: Tech, name: tech, widget: string } }
+              - label: Links
+                name: links
+                widget: list
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: URL, name: url, widget: string }
+          - label: Also built
+            name: more
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Summary, name: summary, widget: text }
+              - { label: Stack, name: stack, widget: list, field: { label: Tech, name: tech, widget: string } }
+              - { label: URL, name: url, widget: string }
+
+      - name: artifacts
+        label: Models & datasets
+        file: public/content/artifacts.json
+        fields:
+          - label: Models
+            name: models
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Platform, name: platform, widget: string }
+              - { label: Hugging Face id (for live stats), name: hfId, widget: string, required: false }
+              - { label: Summary, name: summary, widget: text }
+              - { label: Facts, name: facts, widget: list, field: { label: Fact, name: fact, widget: string } }
+              - { label: Downloads (fallback), name: downloads, widget: string }
+              - { label: Likes (fallback), name: likes, widget: number }
+              - { label: URL, name: url, widget: string }
+          - label: Datasets
+            name: datasets
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Platform, name: platform, widget: string }
+              - { label: Summary, name: summary, widget: text }
+              - { label: Facts, name: facts, widget: list, field: { label: Fact, name: fact, widget: string } }
+              - { label: URL, name: url, widget: string }
+
+      - name: experience
+        label: Experience, education & achievements
+        file: public/content/experience.json
+        fields:
+          - label: Jobs
+            name: jobs
+            widget: list
+            summary: "{{fields.title}} @ {{fields.org}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Organisation, name: org, widget: string }
+              - { label: Period, name: period, widget: string }
+              - { label: Location, name: location, widget: string }
+              - { label: Points, name: points, widget: list, field: { label: Point, name: point, widget: string } }
+          - label: Education
+            name: education
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Organisation, name: org, widget: string }
+              - { label: Period, name: period, widget: string }
+              - { label: Highlights, name: highlights, widget: list, field: { label: Highlight, name: h, widget: string } }
+              - { label: Detail, name: detail, widget: text, required: false }
+          - label: Achievements
+            name: achievements
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Detail, name: detail, widget: text }

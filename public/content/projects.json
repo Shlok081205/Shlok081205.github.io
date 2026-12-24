@@ -1,0 +1,103 @@
+{
+  "featured": [
+    {
+      "title": "CulinaAI",
+      "kind": "Fine-tuned LLM + full-stack app",
+      "context": "Team project · I led most of the work",
+      "summary": "A recipe platform built around my own fine-tuned Qwen2.5-7B model. It generates recipes grounded in a recipe archive through RAG, plans a 7-day menu from TDEE, diet and allergens, and searches 500K+ recipes.",
+      "role": [
+        "Fine-tuned Qwen2.5-7B-Instruct on 22,000 recipes with 4-bit QLoRA (rank 16, alpha 32) and published it as GGUF",
+        "Built the Django REST backend, the RAG client and the test suite (21 of 26 commits)",
+        "Hardened the Tailscale deployment: HSTS, secure cookies and CSRF across 30+ endpoints"
+      ],
+      "metrics": [
+        { "value": "0.719", "label": "best eval loss" },
+        { "value": "22K", "label": "training recipes" },
+        { "value": "4.68 GB", "label": "Q4_K_M model" }
+      ],
+      "stack": ["QLoRA", "Unsloth", "GGUF", "ChromaDB", "Django", "PostgreSQL", "React"],
+      "links": [
+        { "label": "Model", "url": "https://huggingface.co/Shlok0011/CulinaAI-Qwen2.5-7B-GGUF" },
+        { "label": "Code", "url": "https://github.com/Shlok081205/CulinaAI" }
+      ]
+    },
+    {
+      "title": "AgriSmart AI",
+      "kind": "Computer vision + multilingual assistant",
+      "context": "Team project · Smart India Hackathon 2026, college round",
+      "summary": "A crop-diagnosis platform for farmers: photograph a leaf, get a disease diagnosis across 38 classes and advice in your own language.",
+      "role": [
+        "Built and benchmarked the disease models: ResNet-18, ResNet-50 and ConvNeXt-Tiny, with confusion matrices",
+        "Compressed the models with FP16 + gzip so the repo no longer needed Git LFS, and added lazy CPU inference",
+        "Built the zero-lag translation engine and regional chat assistant for 9 Indian languages"
+      ],
+      "metrics": [
+        { "value": "99.85%", "label": "PlantVillage val accuracy" },
+        { "value": "83.3%", "label": "top-3 on real field photos" },
+        { "value": "9", "label": "Indian languages" }
+      ],
+      "stack": ["PyTorch", "timm", "ConvNeXt", "Flask", "Gemini", "i18n"],
+      "links": [
+        { "label": "Demo video", "url": "https://youtu.be/iTQcEL1xBpE" },
+        { "label": "Code", "url": "https://github.com/atharva557/AGRISMART_AI" }
+      ]
+    },
+    {
+      "title": "TradeAlchemy",
+      "kind": "Deep learning for markets",
+      "context": "Semester 3 project · built almost entirely by me",
+      "summary": "A stock-analysis platform that combines live scraping, a multi-timeframe bidirectional LSTM confidence model and Gemini-generated market reports.",
+      "role": [
+        "Designed the LSTM confidence model and the feature pipeline",
+        "Used Gemini to map competitors and supply-chain partners as extra model context",
+        "Built the Flask app, OTP authentication, watchlists and deployment"
+      ],
+      "metrics": [
+        { "value": "86.25%", "label": "accuracy, best ticker (project-reported)" },
+        { "value": "BiLSTM", "label": "multi-timeframe" }
+      ],
+      "stack": ["TensorFlow", "Keras", "Flask", "yfinance", "Gemini", "SQLite"],
+      "links": [
+        { "label": "Code", "url": "https://github.com/Shlok081205/Trade_Alchemy" }
+      ]
+    },
+    {
+      "title": "Stock Market Analysis System",
+      "kind": "ML from scratch",
+      "context": "Team project · about 85% my code",
+      "summary": "Machine learning with no ML libraries: batch gradient descent and L2 regularization written by hand in Core Java, trained on OHLCV data from four NSE stocks.",
+      "role": [
+        "Implemented gradient descent, L2 regularization and 16 technical indicators (RSI, MACD, Bollinger Bands, EMA, SMA, ATR)",
+        "Designed the JDBC + PostgreSQL portfolio manager with a custom linked list for holdings"
+      ],
+      "metrics": [
+        { "value": "0", "label": "ML libraries used" },
+        { "value": "16", "label": "technical indicators" }
+      ],
+      "stack": ["Java", "JDBC", "PostgreSQL", "Maven"],
+      "links": [
+        { "label": "Code", "url": "https://github.com/Shlok081205/Stock_Market_Predictor" }
+      ]
+    }
+  ],
+  "more": [
+    {
+      "title": "NetAnalyser",
+      "summary": "A local-first PCAP inspector with a Wireshark-style three-pane view, bidirectional flow tracking, and explainable anomaly detection using Isolation Forest.",
+      "stack": ["Python", "Flask", "scikit-learn"],
+      "url": "https://github.com/Shlok081205/netanalyser"
+    },
+    {
+      "title": "LLD Practice Platform",
+      "summary": "Practice low-level design: code runs in a sandbox against hidden tests, and Gemini grades the design document on a 7-criterion rubric.",
+      "stack": ["Django", "Gemini", "SQLite"],
+      "url": "https://github.com/Shlok081205/lld-platform"
+    },
+    {
+      "title": "DateWizard",
+      "summary": "A calendar and recurring-event system in Core Java with every date calculation, from leap years to day-of-week, written from first principles.",
+      "stack": ["Java"],
+      "url": "https://github.com/Shlok081205/Calender_and_Event_Managment_System"
+    }
+  ]
+}

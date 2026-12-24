@@ -1,0 +1,28 @@
+{
+  "title": "Mosaic R6",
+  "org": "TatvaSoft",
+  "status": "Ongoing",
+  "period": "Sep 2026 to present",
+  "summary": "Research into compressing Qwen3-8B into 2.59, 3.40 and 4.11 GB variants while keeping as much reasoning quality as possible. I work on experiments, dataset preparation, comparative evaluation and documentation.",
+  "ours": "R6 · 2.59 GB",
+  "baseline": "UD-IQ2_XXS · 2.60 GB",
+  "benchmarks": [
+    { "name": "GSM8K", "detail": "250 items, strict", "ours": 96.0, "baseline": 57.6, "unit": "%", "max": 100 },
+    { "name": "MATH-500", "detail": "200-item subset, strict", "ours": 71.5, "baseline": 32.0, "unit": "%", "max": 100 },
+    { "name": "MMLU", "detail": "1,140 items", "ours": 68.4, "baseline": 61.1, "unit": "%", "max": 100 },
+    { "name": "Generation speed", "detail": "RTX 5060 Ti", "ours": 147.0, "baseline": 128.4, "unit": " t/s", "max": 160 }
+  ],
+  "sizeComparison": {
+    "title": "Near-reference quality at half the size",
+    "rows": [
+      { "label": "R6 4.11 GB", "size": 4.11, "score": 76.0, "ours": true },
+      { "label": "Q8_0 8.71 GB", "size": 8.71, "score": 76.1, "ours": false }
+    ],
+    "metric": "MMLU"
+  },
+  "notes": [
+    "Seven statistically significant gains against UD-IQ2_XXS after Holm correction.",
+    "About 73% lower held-out, same-corpus KL divergence than the same-size baseline."
+  ],
+  "disclaimer": "Preliminary results. Independent out-of-distribution confirmation is pending, and Mosaic's implementation is proprietary."
+}

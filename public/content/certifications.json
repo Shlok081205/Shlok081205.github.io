@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "title": "Introduction to Software Development", "issuer": "Amazon", "year": "", "file": "", "url": "" },
+    { "title": "Programming with Java", "issuer": "Amazon", "year": "", "file": "", "url": "" },
+    { "title": "Exploratory Data Analysis for Machine Learning", "issuer": "IBM", "year": "", "file": "", "url": "" },
+    { "title": "Introduction to Front-End Development", "issuer": "Meta", "year": "", "file": "", "url": "" }
+  ]
+}
