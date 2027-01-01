@@ -8,6 +8,7 @@ import Projects from './sections/Projects.jsx'
 import Artifacts from './sections/Artifacts.jsx'
 import Experience from './sections/Experience.jsx'
 import Credentials from './sections/Credentials.jsx'
+import Wrapped from './sections/Wrapped.jsx'
 
 const NAV = [
   ['research', 'Research'],
@@ -169,7 +170,7 @@ function Contact({ profile }) {
   return (
     <footer className="contact" id="contact">
       <div className="wrap">
-        <Label index="07">Contact</Label>
+        <Label index="08">Contact</Label>
         <h2 className="contact__title" data-split>
           Let’s build something <em>measurable</em>.
         </h2>
@@ -255,6 +256,7 @@ export default function App() {
         <About profile={profile} />
         <Experience data={experience} />
         <Credentials data={certifications} cv={profile.cv} />
+        <Wrapped />
       </main>
       <Contact profile={profile} />
       </div>
