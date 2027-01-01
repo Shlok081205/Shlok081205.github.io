@@ -21,6 +21,7 @@ Live at **https://shlok081205.github.io**
 | Hugging Face models, Kaggle datasets | `public/content/artifacts.json` |
 | Experience, education, achievements | `public/content/experience.json` |
 | Certifications (with optional PDF) | `public/content/certifications.json` |
+| GitHub Wrapped 2026 (`/wrapped/`) | `public/wrapped/index.html`, homepage teaser in `src/sections/Wrapped.jsx` |
 | PDFs and images | `public/uploads/` |
 
 Use the admin panel (see [ADMIN_SETUP.md](ADMIN_SETUP.md)), or edit the JSON directly on GitHub.

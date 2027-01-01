@@ -1519,6 +1519,49 @@ a.certs__row:hover {
 }
 
 /* =========================================================
+   Year in code (GitHub Wrapped)
+   ========================================================= */
+.wrapped__cal {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, auto);
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(1px, 0.3vw, 4px);
+}
+.wrapped__cal i {
+  aspect-ratio: 1;
+  background: rgba(236, 235, 230, 0.06);
+}
+.wrapped__cal i[data-level='1'] {
+  background: rgba(200, 169, 126, 0.4);
+}
+.wrapped__cal i[data-level='2'] {
+  background: rgba(200, 169, 126, 0.65);
+}
+.wrapped__cal i[data-level='3'] {
+  background: var(--brass);
+}
+.wrapped__cal i[data-level='4'] {
+  background: var(--ink);
+}
+.wrapped__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.wrapped__stats dt {
+  font-family: var(--serif);
+  font-size: clamp(40px, 6vw, 80px);
+  line-height: 1;
+}
+.wrapped__stats dd {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =========================================================
    Contact
    ========================================================= */
 .contact {

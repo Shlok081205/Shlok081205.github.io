@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>GitHub Wrapped 2026 · Shlok Patel</title>
+<meta name="description" content="Shlok Patel's 2026 on GitHub: 229 commits, 14 repos and 83 active days, told in 11 slides.">
+<meta property="og:title" content="GitHub Wrapped 2026 · Shlok Patel">
+<meta property="og:description" content="229 commits, 14 repos, 83 active days.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shlok081205.github.io/wrapped/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#141414;font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden;
+--red:#ff5236;--blue:#2433e6;--pink:#ffc2e2;--lime:#d4f53c;--ink:#141414}
+#deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+section{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;background:var(--b);color:var(--c)}
+.in{min-height:100%;max-width:1240px;margin:auto;padding:52px clamp(18px,5vw,64px) 84px;display:flex;flex-direction:column;gap:clamp(14px,2.4vh,26px)}
+h1,h2{font:850 clamp(32px,5vw,52px)/1.05 Anybody,Impact,sans-serif;font-stretch:88%;margin:0;text-wrap:balance;max-width:20ch}
+p{margin:0;max-width:60ch;font-size:17px}
+.big{font:900 min(27vw,32vh,330px)/.78 Anybody,Impact,sans-serif;font-stretch:125%;letter-spacing:-.03em;margin:.08em 0 .04em -.03em}
+.fill{flex:1;min-height:240px}
+.on .big,.on .stretch{animation:st .9s cubic-bezier(.2,.9,.2,1)}
+@keyframes st{from{font-stretch:50%}}
+.on .bar{animation:gr .8s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:0 50%}
+@keyframes gr{from{transform:scaleX(0)}}
+.cal{display:grid;gap:3px;grid-template:repeat(12,minmax(14px,1fr))/34px repeat(31,1fr)}
+.cal i{background:#1a27c0;grid-area:calc(var(--m))/calc(var(--d) + 1)}
+.cal b{font-weight:600;font-size:13px;grid-area:var(--m)/1;align-self:center}
+.cal .l1{background:#8fa0ff}.cal .l2{background:var(--pink)}.cal .l3{background:var(--red)}.cal .l4{background:var(--lime)}
+@media(orientation:portrait){.cal{grid-template:20px repeat(31,minmax(9px,1fr))/repeat(12,1fr)}.cal i{grid-area:calc(var(--d) + 1)/var(--m)}.cal b{grid-area:1/var(--m);text-align:center}}
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:clamp(3px,.8vw,10px);align-items:end}
+.cols div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:13px;font-weight:600}
+.cols u{display:block;background:var(--f);text-decoration:none}
+.cols .hot u{background:var(--h)}
+.rank{display:grid;gap:clamp(8px,1.4vh,14px);align-content:center}
+.rank div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.rank .bar{background:var(--f);color:var(--t);padding:clamp(9px,1.7vh,18px) 14px;font:800 clamp(15px,2.3vw,26px)/1.1 Anybody,sans-serif;font-stretch:90%;white-space:nowrap}
+.rank .hot .bar{background:var(--h);color:var(--ht)}
+.rank strong{font:850 clamp(24px,4vw,46px)/1 Anybody,sans-serif}
+.rows{display:grid;align-content:space-evenly;gap:4px}
+.rows>div{display:grid;grid-template-columns:clamp(104px,20vw,230px) 1fr;align-items:center;gap:10px;font-weight:600;font-size:clamp(13px,1.5vw,16px)}
+.tr{position:relative;height:clamp(18px,3.6vh,32px);background:#f7a9d2}
+.tr i{position:absolute;top:0;bottom:0;width:max(4px,.55%);background:var(--ink)}
+.hot .tr i{background:var(--red)}
+.ax{display:flex;font-weight:600;font-size:13px}.ax span{flex:1}
+.ev{display:grid;gap:0;align-content:space-evenly}
+.ev div{display:grid;grid-template-columns:88px 1fr;gap:10px;border-top:2px solid var(--ink);padding:9px 0;align-items:baseline}
+.ev strong{font:850 22px/1 Anybody,sans-serif}
+.msg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px)}
+.msg div{padding:16px 18px;background:#fff}.msg code{display:block;font:700 clamp(16px,2vw,22px)/1.3 ui-monospace,Menlo,monospace;margin-top:6px;overflow-wrap:anywhere}
+.msg .late{background:var(--ink);color:#fff}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,40px)}
+.facts strong{display:block;font:850 clamp(34px,7vw,76px)/1 Anybody,sans-serif;font-stretch:100%}
+.type{font:900 min(13.2vw,17vh,172px)/.86 Anybody,Impact,sans-serif;font-stretch:100%;letter-spacing:-.02em;max-width:none}
+.steps{display:flex;align-items:flex-end;gap:clamp(4px,.8vw,10px)}
+.steps div{flex:1;background:var(--ink);color:var(--lime);padding:12px clamp(8px,1.4vw,18px);font-weight:600;font-size:clamp(13px,1.5vw,17px);line-height:1.3}
+.steps div:last-child{background:var(--blue);color:#fff}
+.card{align-self:center;width:min(100%,520px);background:var(--red);color:var(--ink);padding:clamp(20px,4vw,34px);display:grid;gap:18px;margin:auto}
+.card h2{font-size:clamp(30px,6vw,46px)}
+.card ol{margin:0;padding:0;list-style:none;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card small,.card span{font-size:14px;font-weight:600;display:block}
+.card strong{font:850 clamp(26px,6vw,40px)/1.05 Anybody,sans-serif}
+.mini{display:grid;grid-template-columns:repeat(53,1fr);grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:1.5px;aspect-ratio:53/7}
+.mini i{background:#e03c22}.mini .y{background:var(--ink)}
+nav{position:fixed;inset:auto 0 0;display:flex;align-items:center;gap:8px;justify-content:flex-end;padding:0 clamp(18px,5vw,64px) 18px;max-width:1240px;margin:auto;pointer-events:none}
+nav button,nav a{pointer-events:auto;min-width:48px;height:48px;padding:0 16px;border:0;background:var(--ink);color:#fff;font:700 16px Figtree,sans-serif;cursor:pointer;text-decoration:none;line-height:48px}
+nav a{margin-right:auto}
+nav button:disabled{opacity:.35}
+nav.dark button,nav.dark a{background:#fff;color:var(--ink)}
+:is(button,nav a):focus-visible{outline:3px solid #fff;outline-offset:-6px}nav.dark :is(button,a):focus-visible{outline-color:var(--blue)}
+#pg{position:fixed;inset:16px 0 auto;max-width:1240px;margin:auto;padding:0 clamp(18px,5vw,64px);display:flex;gap:5px;color:var(--ink)}
+#pg.dark{color:#fff}#pg i{flex:1;height:5px;background:currentColor;opacity:.28}#pg i.y{opacity:1}
+@media(max-width:600px){.msg{grid-template-columns:1fr}.hide{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<main id="deck" tabindex="0" aria-label="GitHub Wrapped slides">
+<section data-dark style="--b:var(--blue);--c:#fff"><div class="in"><h1>This was my 2026 on GitHub</h1><div class="cal fill" id="cal" role="img" aria-label="Calendar of 2026 with the 83 days that had commits lit up"></div><p>Each block is a day. The 83 bright ones are days I committed, and the lime ones had ten or more.</p></div></section>
+
+<section style="--b:var(--red);--c:var(--ink);--f:var(--ink);--h:#fff"><div class="in"><div class="big">229</div><h2>commits across 14 repos</h2><div class="cols fill" id="mon"></div><p>March and September tied at 35. December came close with 31.</p></div></section>
+
+<section data-dark style="--b:var(--ink);--c:#fff;--f:#fff;--t:var(--ink);--h:var(--lime);--ht:var(--ink)"><div class="in"><h2>My top repo arrived in November and still won</h2><div class="rank fill" id="top"></div><p>My first commit to my llama.cpp fork was on 21 November. One month later I had made 45.</p></div></section>
+
+<section style="--b:var(--pink);--c:var(--ink)"><div class="in"><h2>Two long courses, then one sprint after another</h2><div class="rows fill" id="proj"></div><p>Every mark is a day with commits. These are the ten repos where I made seven or more.</p></div></section>
+
+<section style="--b:var(--lime);--c:var(--ink)"><div class="in"><h2>My biggest day started at 12:27 am</h2><p>Wednesday 11 March: 14 commits, and two learning journeys that began in the same minute.</p><div class="ev fill">
+<div><strong>12:27</strong><span>I take the GitHub stats off my profile README</span></div>
+<div><strong>12:45</strong><span><b>fullstack-javascript-journey</b> and <b>python-ml-journey</b> are both born</span></div>
+<div><strong>1:01</strong><span>Both get a reorganised folder structure</span></div>
+<div><strong>1:06</strong><span>Both get a new README</span></div>
+<div><strong>3:30</strong><span>Self-learning notes and a sample CSV go in</span></div>
+<div><strong>1:30 pm</strong><span>Practical 2, ten hours later</span></div></div><p>Those two repos finished the year with 68 commits between them.</p></div></section>
+
+<section data-dark style="--b:var(--blue);--c:#fff;--f:#8fa0ff;--h:var(--lime)"><div class="in"><div class="big" style="padding-bottom:.17em">1 pm</div><h2>was my hour</h2><div class="cols fill" id="hr"></div><p>36 commits landed then. 26 of them were coursework, pushed between 1:13 and 1:31 pm. I also made 37 commits between midnight and 5 am.</p></div></section>
+
+<section style="--b:#fff;--c:var(--ink);--f:var(--ink);--t:#fff;--h:var(--red);--ht:var(--ink)"><div class="in"><h2>Python led. C++ gatecrashed.</h2><div class="rank fill" id="lang"></div><p>Commits that touched each language, with notebooks counted as Python. All 41 C and C++ commits came after 20 November.</p></div></section>
+
+<section style="--b:var(--red);--c:var(--ink);--f:var(--ink);--h:#fff"><div class="in"><h2>My commit messages grew up</h2><div class="msg"><div>25 January<code>Up</code></div><div class="late">11 September<code>feat(cv): implement champion ConvNeXt-Tiny at 384px resolution (v3)</code></div></div><div class="cols fill" id="len"></div><p>Average message length in characters, by month. 14 commits this year were just called “update”.</p></div></section>
+
+<section style="--b:var(--pink);--c:var(--ink);--f:var(--ink);--h:var(--red)"><div class="in"><h2>Sundays were sacred</h2><div class="cols fill" id="wd"></div><div class="facts"><div><strong>4</strong>commits on Sundays, all year</div><div><strong>6</strong>days in my longest streak, done twice: April and May</div><div><strong>30</strong>days in my longest break, 1 to 30 October</div></div></div></section>
+
+<section style="--b:var(--lime);--c:var(--ink)"><div class="in"><p><b>My 2026 coder type</b></p><h2 class="type stretch">The Escalator</h2><p>I learn something, ship something with it, then move to something harder. The year went up a level every few months.</p><div class="steps fill" id="steps"></div></div></section>
+
+<section data-dark style="--b:var(--ink);--c:#fff"><div class="in"><div class="card" id="card"><h2>Shlok’s 2026 on GitHub</h2><div class="mini" id="mini"></div><div class="two"><div><strong>229</strong><span>commits</span></div><div><strong>83</strong><span>active days</span></div></div><div class="two"><div><small>Top repos</small><ol><li>llama.cpp fork</li><li>fullstack-js-journey</li><li>python-ml-journey</li><li>Trade_Alchemy</li><li>CulinaAI</li></ol></div><div><small>Top language</small><b>Python</b><small style="margin-top:10px">Peak hour</small><b>1 pm</b><small style="margin-top:10px">Coder type</small><b>The Escalator</b></div></div></div><p style="font-size:14px;align-self:center;max-width:520px">Counted from the git history of 14 public repos, on every branch, in India time. Private repos aren’t included.</p></div></section>
+</main>
+<div id="pg" aria-hidden="true"></div>
+<nav id="nav" aria-label="Slides"><a href="/">Portfolio</a><button id="play">Play</button><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></nav>
+<script>{
+const DAYS={"2026-01-22":2,"2026-01-25":2,"2026-02-03":4,"2026-02-04":1,"2026-02-05":4,"2026-02-06":1,"2026-02-08":1,"2026-02-09":3,"2026-02-19":4,"2026-03-11":14,"2026-03-13":2,"2026-03-14":2,"2026-03-16":1,"2026-03-17":1,"2026-03-19":2,"2026-03-23":1,"2026-03-24":1,"2026-03-25":3,"2026-03-28":8,"2026-04-10":4,"2026-04-11":1,"2026-04-13":2,"2026-04-14":1,"2026-04-15":3,"2026-04-16":2,"2026-04-17":1,"2026-04-18":1,"2026-04-20":1,"2026-04-21":1,"2026-04-23":1,"2026-04-24":1,"2026-04-25":1,"2026-04-28":1,"2026-04-29":1,"2026-05-18":1,"2026-05-19":1,"2026-05-20":1,"2026-05-21":1,"2026-05-22":1,"2026-05-23":1,"2026-05-25":1,"2026-05-26":1,"2026-05-27":1,"2026-05-29":1,"2026-05-30":1,"2026-06-01":1,"2026-06-02":1,"2026-06-03":1,"2026-06-13":2,"2026-06-19":5,"2026-06-23":5,"2026-06-30":1,"2026-07-01":1,"2026-07-02":1,"2026-07-03":1,"2026-07-04":3,"2026-07-07":2,"2026-07-08":1,"2026-07-18":7,"2026-07-24":1,"2026-07-25":1,"2026-07-27":2,"2026-08-05":2,"2026-08-07":2,"2026-08-16":1,"2026-08-24":1,"2026-09-10":6,"2026-09-11":8,"2026-09-14":10,"2026-09-15":4,"2026-09-29":6,"2026-09-30":1,"2026-10-31":8,"2026-11-21":4,"2026-11-23":10,"2026-11-25":9,"2026-12-04":3,"2026-12-14":1,"2026-12-15":1,"2026-12-16":9,"2026-12-17":3,"2026-12-21":6,"2026-12-24":8},PROJ=[["Trade_Alchemy",["2026-01-22","2026-01-25","2026-02-03","2026-02-04","2026-02-05","2026-02-06","2026-02-08","2026-02-09","2026-02-19","2026-03-28","2026-07-18"]],["fullstack-js",["2026-03-11","2026-03-13","2026-03-17","2026-03-19","2026-03-24","2026-03-25","2026-04-10","2026-04-15","2026-04-17","2026-04-20","2026-04-21","2026-04-24","2026-04-28","2026-04-29","2026-05-19","2026-05-20","2026-05-22","2026-05-25","2026-05-26","2026-05-29","2026-06-02","2026-06-03","2026-06-23","2026-07-07","2026-07-08"]],["python-ml",["2026-03-11","2026-03-13","2026-03-14","2026-03-16","2026-03-19","2026-03-23","2026-04-10","2026-04-11","2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-18","2026-04-23","2026-04-25","2026-05-18","2026-05-21","2026-05-23","2026-05-27","2026-05-30","2026-06-01","2026-07-04","2026-07-27"]],["CulinaAI",["2026-06-13","2026-06-19","2026-06-23","2026-06-30","2026-07-01","2026-07-02","2026-07-03","2026-07-04","2026-07-07","2026-08-07","2026-08-24"]],["lld-platform",["2026-09-10","2026-09-11"]],["AGRISMART_AI",["2026-09-11","2026-09-14","2026-09-15"]],["SIH_PPT",["2026-09-29","2026-09-30"]],["netanalyser",["2026-10-31"]],["llama.cpp",["2026-11-21","2026-11-23","2026-11-25","2026-12-04","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-21"]],["portfolio site",["2026-12-24"]]];
+const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,0),MN='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+let h=MN.map((m,i)=>`<b style="--m:${i+1}">${m}</b>`).join(''),mini='<i style="visibility:hidden"></i>'.repeat(new Date(2026,0,1).getDay());
+MN.forEach((_,m)=>{for(let d=1,n=new Date(2026,m+1,0).getDate();d<=n;d++){const c=DAYS[`2026-${p2(m+1)}-${p2(d)}`]||0;
+h+=`<i class="${c>9?'l4':c>4?'l3':c>1?'l2':c?'l1':''}" style="--m:${m+1};--d:${d}"></i>`;mini+=`<i class="${c?'y':''}"></i>`}});
+$('cal').innerHTML=h;$('mini').innerHTML=mini;
+const cols=(id,v,l,hot,show=1)=>{const M=Math.max(...v);$(id).innerHTML=v.map((x,i)=>`<div class="${hot(x,i)?'hot':''}">${show||hot(x,i)?x:''}<u style="height:${x/M*78}%"></u><span>${l[i]||'&nbsp;'}</span></div>`).join('')};
+const S=MN.map(m=>m[0]);
+cols('mon',[4,18,35,22,11,16,20,6,35,8,23,31],S,x=>x==35);
+cols('hr',[10,16,6,3,2,0,6,1,5,8,23,11,13,36,11,5,10,11,0,8,11,7,14,12],[...Array(24)].map((_,i)=>i%6?'':['12a','6a','12p','6p'][i/6]),(x,i)=>i==13,0);
+cols('len',[7,10,32,14,5,24,22,44,69,100,56,72],S,(x,i)=>i>8);
+cols('wd',[41,31,48,34,31,40,4],'Mon Tue Wed Thu Fri Sat Sun'.split(' '),(x,i)=>i==6);
+const rank=(id,a,hot)=>{$(id).innerHTML=a.map(([n,v],i)=>`<div class="${i==hot?'hot':''}"><div class="bar" style="display:block;width:${Math.max(v/a[0][1]*100,26)}%;overflow:visible;animation-delay:${i*70}ms">${n}</div><strong>${v}</strong></div>`).join('')};
+rank('top',[['llama.cpp fork',45],['fullstack-js-journey',35],['python-ml-journey',33],['Trade_Alchemy',32],['CulinaAI',21]],0);
+rank('lang',[["Python",97],["HTML",48],["JavaScript",41],["C and C++",41],["CSS",20]],3);
+const doy=s=>(Date.UTC(...s.split('-').map((x,i)=>x-(i==1)))-Date.UTC(2026,0,1))/864e5;
+$('proj').innerHTML=PROJ.map(([n,d])=>`<div class="${n[0]=='l'&&n[2]=='a'?'hot':''}"><span>${n}</span><div class="tr">${d.map(x=>`<i style="left:${doy(x)/365*100}%"></i>`).join('')}</div></div>`).join('')+`<div><span></span><div class="ax">${S.map(m=>`<span>${m}</span>`).join('')}</div></div>`;
+$('steps').innerHTML=[['Jan','A Flask stock app'],['Mar','College labs'],['Jun','A Django recipe app'],['Sep','Vision models'],['Nov','C++ for LLMs']].map(([m,t],i)=>`<div style="height:calc(max(33vh,220px)*${[.42,.56,.7,.85,1][i]})"><b>${m}</b><br>${t}</div>`).join('');
+const deck=$('deck'),ss=[...deck.children],pg=$('pg'),nav=$('nav');pg.innerHTML='<i></i>'.repeat(ss.length);
+let cur=-1,tm=0;const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const go=i=>ss[Math.max(0,Math.min(ss.length-1,i))].scrollIntoView({behavior:calm.matches?'auto':'smooth',inline:'start',block:'nearest'});
+const stop=()=>{clearInterval(tm);tm=0;$('play').textContent='Play'};
+const upd=()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i==cur)return;cur=i;ss.forEach((s,k)=>s.classList.toggle('on',k==i));[...pg.children].forEach((e,k)=>e.className=k<=i?'y':'');
+const d='dark'in ss[i].dataset;pg.classList.toggle('dark',d);nav.classList.toggle('dark',d);$('prev').disabled=!i;$('next').disabled=i==ss.length-1;if(i==ss.length-1)stop()};
+deck.addEventListener('scroll',upd,{passive:true});
+$('prev').onclick=()=>{stop();go(cur-1)};$('next').onclick=()=>{stop();go(cur+1)};
+$('play').onclick=()=>{if(tm)return stop();if(cur==ss.length-1)go(0);else go(cur+1);tm=setInterval(()=>go(cur+1),6500);$('play').textContent='Pause'};
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();stop();go(cur+(e.key=='ArrowRight'?1:-1))}});
+new ResizeObserver(()=>{if(cur>=0)deck.scrollLeft=cur*deck.clientWidth}).observe(deck);
+upd();
+}</script></body></html>
